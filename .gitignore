@@ -1,0 +1,46 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.backups/
+
+# Datasets, checkpoints, predictions, and logs (root-anchored so src/data/ is tracked)
+/data/
+/outputs/
+/outputs_*/
+*.pt
+*.pth
+*.ckpt
+*.h5ad
+*.h5
+*.rds
+*.RData
+*.npy
+*.npz
+*.tar.gz
+*.gz
+*.log
+
+# Manuscript drafts & binary exports
+/paper/
+*.docx
+*.pdf

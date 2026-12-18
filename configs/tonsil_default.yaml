@@ -1,0 +1,87 @@
+# ENT-ProtDiff clean configuration for Human Tonsil Atlas CITE-seq (Pure 3-Step Method)
+experiment_name: tonsil_cite_mvp
+seed: 42
+
+data:
+  raw_tar: data/raw/TonsilAtlasSeuratCITE.tar.gz
+  exported_dir: data/processed/exported
+  processed_dir: data/processed/tonsil_split_seed42
+  n_hvgs: 2000
+  val_ratio: 0.10
+  test_ratio: 0.10
+  clip_rna_z: 10.0
+  filter_isotypes: true
+  min_cells_per_class: 30
+
+model:
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+  d_ff: 512
+  dropout: 0.15
+  rna_hidden_dim: 512
+  prot_hidden_dim: 256
+  n_rna_tokens: 16
+  n_prot_tokens: 4
+  n_global_rna: 2
+  rna_input_dropout: 0.25
+  mlp_dim: 320
+
+diffusion:
+  timesteps: 1000
+  schedule: cosine          # cosine | linear
+  pred_type: x0             # x0 | eps
+  lambda_corr: 0.0
+  cosine_s: 0.008
+  prior_frac: 0.50
+
+training:
+  batch_size: 512
+  epochs: 150
+  lr: 1.0e-3
+  weight_decay: 1.0e-3
+  grad_clip: 1.0
+  ema_decay: 0.999
+  patience: 20
+  num_workers: 4
+
+sampling:
+  default_mode: single_step_zero
+  eval_batch_size: 1024
+  ablation_modes:
+    - name: single_step_zero
+      method: single_step
+      init: zero
+      n_samples: 1
+    - name: single_step_noise_k1
+      method: single_step
+      init: noise
+      n_samples: 1
+    - name: single_step_noise_k5
+      method: single_step
+      init: noise
+      n_samples: 5
+    - name: ddim_10
+      method: ddim
+      steps: 10
+      eta: 0.0
+      n_samples: 1
+    - name: ddim_20
+      method: ddim
+      steps: 20
+      eta: 0.0
+      n_samples: 1
+    - name: ddim_50
+      method: ddim
+      steps: 50
+      eta: 0.0
+      n_samples: 1
+    - name: ddim_20_k5
+      method: ddim
+      steps: 20
+      eta: 0.0
+      n_samples: 5
+    - name: ddpm_1000
+      method: ddpm
+      steps: 1000
+      n_samples: 1
